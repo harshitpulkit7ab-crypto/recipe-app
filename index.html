@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A calm, beautifully practical control room for feature flags. Built around Flagsmith, with safe demo mode and Vercel-ready setup.">
+    <title>Mise — Feature flags, in good hands</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="#overview" aria-label="Mise home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-word">mise<span>.</span></span>
+        </a>
+
+        <div class="workspace-picker">
+          <span class="workspace-avatar" aria-hidden="true">F</span>
+          <span class="workspace-copy"><strong>Fieldnotes Kitchen</strong><span>Product workspace</span></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </div>
+
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="side-nav">
+          <a class="side-link active" href="#overview"><span class="nav-glyph" aria-hidden="true">◫</span> Overview</a>
+          <a class="side-link" href="#flags"><span class="nav-glyph" aria-hidden="true">⚑</span> Feature flags <span class="nav-count" id="nav-flag-count">08</span></a>
+          <a class="side-link" href="#release"><span class="nav-glyph" aria-hidden="true">◷</span> Release room</a>
+          <a class="side-link" href="#activity"><span class="nav-glyph" aria-hidden="true">↗</span> Activity</a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <section class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✳</span>
+          <p class="note-kicker">A GOOD RELEASE HABIT</p>
+          <strong>Ship the switch.<br>Then turn it on.</strong>
+          <p class="note-copy">Feature flags help your team separate deploying code from releasing it to everyone.</p>
+          <a href="#how-it-works">A 2-minute primer <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <div class="sidebar-footer">
+          <span class="avatar">AC</span>
+          <span class="profile-copy"><strong>Avery Chen</strong><span>Release lead</span></span>
+          <button class="more-button" type="button" aria-label="Profile details">···</button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="crumbs">Fieldnotes Kitchen <span>/</span> <strong>Control room</strong></div>
+          <div class="topbar-tools">
+            <div class="connection-state" id="connection-state"><span class="state-light"></span><span id="connection-label">Loading connection</span></div>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh flags" title="Refresh Flagsmith data">↻</button>
+            <button class="avatar avatar-small" type="button" aria-label="Avery Chen profile">AC</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome" aria-labelledby="welcome-title">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span> THURSDAY · RELEASE CONTROL</span>
+              <h1 id="welcome-title">Make room for a <em>great</em> release.</h1>
+              <p>One place to see what’s on, what’s next, and what your team changed.</p>
+            </div>
+            <div class="welcome-actions">
+              <button class="button-secondary" id="setup-button" type="button"><span aria-hidden="true">⌘</span> Connect Flagsmith</button>
+              <button class="button-primary" id="create-flag-button" type="button"><span aria-hidden="true">＋</span> New feature flag</button>
+            </div>
+          </section>
+
+          <section class="integration-banner" id="integration-banner" aria-live="polite">
+            <span class="integration-icon" aria-hidden="true">F</span>
+            <div class="integration-copy">
+              <strong id="integration-title">Interactive demo · Flagsmith integration ready</strong>
+              <span id="integration-message">Explore the control room with realistic sample flags. Connect your own environment securely when you’re ready.</span>
+            </div>
+            <button class="banner-action" id="integration-action" type="button">View setup <span aria-hidden="true">→</span></button>
+          </section>
+
+          <section class="stats-grid" aria-label="Feature flag overview">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">FLAGS IN THIS ENVIRONMENT</span><span class="stat-icon mint" aria-hidden="true">⚑</span></div>
+              <div class="stat-bottom"><strong id="stat-total">08</strong><span class="stat-hint" id="stat-total-hint">ready for release</span></div>
+              <div class="mini-bars bars-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">ENABLED</span><span class="stat-icon peach" aria-hidden="true">↗</span></div>
+              <div class="stat-bottom"><strong id="stat-enabled">05</strong><span class="stat-hint positive"><span aria-hidden="true">↑</span> live for your users</span></div>
+              <div class="mini-bars bars-peach" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">IN PROGRESS</span><span class="stat-icon lilac" aria-hidden="true">◷</span></div>
+              <div class="stat-bottom"><strong id="stat-progress">03</strong><span class="stat-hint">being prepared</span></div>
+              <div class="mini-bars bars-lilac" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="stat-card stat-card-environment">
+              <div class="stat-top"><span class="stat-label">CURRENT ENVIRONMENT</span><span class="stat-icon butter" aria-hidden="true">⌖</span></div>
+              <div class="stat-bottom">
+                <strong class="environment-name" id="stat-environment">Production</strong>
+                <span class="environment-chip"><span></span> <span id="environment-chip-text">Demo snapshot</span></span>
+              </div>
+              <div class="environment-footnote">Changes stay scoped to this environment.</div>
+            </article>
+          </section>
+
+          <section class="workspace-grid">
+            <section class="panel flags-panel" id="flags" aria-labelledby="flags-heading">
+              <div class="panel-header">
+                <div>
+                  <div class="title-line"><span class="panel-title-icon" aria-hidden="true">⚑</span><h2 id="flags-heading">Feature flags</h2><span class="count-pill" id="visible-count">08</span></div>
+                  <p class="panel-description">Small, reversible switches for thoughtful releases.</p>
+                </div>
+                <button class="icon-button subtle-button" id="sort-button" type="button" aria-label="Sort flags alphabetically" title="Sort alphabetically">↕</button>
+              </div>
+
+              <div class="flag-toolbar">
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <span class="sr-only">Search feature flags</span>
+                  <input id="flag-search" type="search" placeholder="Find a flag by name or key..." autocomplete="off">
+                  <kbd>/</kbd>
+                </label>
+                <div class="filter-tabs" role="group" aria-label="Filter feature flags">
+                  <button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">All flags</button>
+                  <button class="filter-tab" type="button" data-filter="enabled" aria-pressed="false">On</button>
+                  <button class="filter-tab" type="button" data-filter="disabled" aria-pressed="false">Off</button>
+                </div>
+              </div>
+
+              <div class="flag-list" id="flag-list" aria-live="polite"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span aria-hidden="true">⌕</span>
+                <strong>No flags found</strong>
+                <p>Try a different search or filter.</p>
+              </div>
+              <div class="list-footer"><span id="list-footer-copy">Showing all feature flags</span><button class="text-link" id="show-all-button" type="button">Clear filters</button></div>
+            </section>
+
+            <aside class="right-column">
+              <section class="panel release-panel" id="release" aria-labelledby="release-heading">
+                <div class="panel-header compact-header">
+                <div><span class="panel-overline">SAMPLE WORKFLOW</span><h2 id="release-heading">Release room</h2></div>
+                  <span class="release-date">WEEK 24</span>
+                </div>
+                <div class="release-status">
+                  <span class="release-ring"><span>72</span><small>%</small></span>
+                  <div><strong>Good things are coming.</strong><p>3 of 4 release checks are in place.</p></div>
+                </div>
+                <div class="release-checks">
+                  <div class="release-check completed"><span>✓</span><span>Feature reviewed by the team</span></div>
+                  <div class="release-check completed"><span>✓</span><span>Staging environment verified</span></div>
+                  <div class="release-check completed"><span>✓</span><span>Rollback switch confirmed</span></div>
+                  <div class="release-check pending"><span>·</span><span>Production owner sign-off</span><b>UP NEXT</b></div>
+                </div>
+                <a class="release-link" href="#how-it-works">How flags make releases gentler <span aria-hidden="true">↗</span></a>
+              </section>
+
+              <section class="panel activity-panel" id="activity" aria-labelledby="activity-heading">
+                <div class="panel-header compact-header">
+                  <div><span class="panel-overline">THE LATEST</span><h2 id="activity-heading">Kitchen notes</h2></div>
+                  <span class="live-badge"><span></span> <span id="activity-scope-label">SAMPLE</span></span>
+                </div>
+                <div class="activity-list" id="activity-list" aria-live="polite"></div>
+                <div class="activity-footer"><span>Recent flag changes</span><span class="activity-scope">This environment</span></div>
+              </section>
+            </aside>
+          </section>
+
+          <section class="bottom-strip" id="how-it-works">
+            <div class="bottom-mark" aria-hidden="true">✳</div>
+            <div class="bottom-copy"><strong>Deploy code with the switch still off.</strong><span>Flagsmith lets teams separate deploying a change from releasing it. Try a flag with a small audience, learn from the result, and roll back without a new build.</span></div>
+            <a href="https://docs.flagsmith.com/" target="_blank" rel="noreferrer">Explore Flagsmith docs <span aria-hidden="true">↗</span></a>
+          </section>
+
+          <footer class="footer">
+            <a class="footer-brand" href="#overview"><span class="brand-mark footer-mark" aria-hidden="true"><span></span><span></span><span></span></span> mise<span>.</span></a>
+            <span class="footer-legal">A demo kitchen for feature releases. No production flags change until you connect your own Flagsmith environment.</span>
+            <span class="footer-credit">Built around <b>Flagsmith</b> <span aria-hidden="true">✳</span></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="setup-backdrop" id="setup-backdrop" hidden>
+      <section class="setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+        <div class="dialog-top">
+          <div>
+            <span class="dialog-kicker"><span class="dialog-flag">F</span> FLAGSMITH CONNECTION</span>
+            <h2 id="setup-title">Bring your flags<br>to the table.</h2>
+            <p class="dialog-intro">Connect a Flagsmith environment to see and manage real feature states. Your management token stays on the server.</p>
+          </div>
+          <button class="dialog-close" id="setup-close" type="button" aria-label="Close setup">×</button>
+        </div>
+        <div class="setup-mode" id="setup-mode">
+          <span class="setup-mode-icon" aria-hidden="true">⌘</span>
+          <div><strong>Vercel environment variables</strong><span>These values are read only by the serverless API. They are never sent to the browser.</span></div>
+        </div>
+        <div class="setup-steps">
+          <div class="setup-step"><span>01</span><p>In Flagsmith, create a <b>Management API token</b> and note your environment ID.</p></div>
+          <div class="setup-step"><span>02</span><p>In Vercel, open <b>Project → Settings → Environment Variables</b>.</p></div>
+          <div class="setup-step"><span>03</span><p>Add the three values below, then redeploy. The dashboard prompts for the shared password before showing live data.</p></div>
+        </div>
+        <div class="env-variable-list" aria-label="Required environment variables">
+          <div class="env-variable"><code>FLAGSMITH_API_TOKEN</code><span>Secret management token</span><b id="env-status-token">Required</b></div>
+          <div class="env-variable"><code>FLAGSMITH_ENVIRONMENT_ID</code><span>Numeric environment ID</span><b id="env-status-id">Required</b></div>
+          <div class="env-variable"><code>FLAGSMITH_DASHBOARD_PASSWORD</code><span>Private dashboard access</span><b id="env-status-password">Required</b></div>
+          <div class="env-variable optional-variable"><code>FLAGSMITH_API_URL</code><span>Defaults to api.flagsmith.com</span><b>Optional</b></div>
+        </div>
+        <form class="password-form" id="password-form" hidden>
+          <label for="dashboard-password">Dashboard password</label>
+          <div class="password-entry"><input id="dashboard-password" type="password" autocomplete="current-password" placeholder="Enter your configured password" required><button type="submit">Unlock live flags <span aria-hidden="true">→</span></button></div>
+          <span class="password-hint">The password stays in memory for this tab only.</span>
+        </form>
+        <div class="setup-error" id="setup-error" role="alert" hidden></div>
+        <div class="dialog-footer">
+          <a href="https://docs.flagsmith.com/integrating-with-flagsmith/flagsmith-api-overview/management-api" target="_blank" rel="noreferrer">Management API guide ↗</a>
+          <button class="button-secondary dialog-done" id="setup-done" type="button">Got it</button>
+        </div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
